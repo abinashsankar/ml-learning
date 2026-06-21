@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Machine Learning — Complete Learning Guide</title>
+<style>
+/* ── reset ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+/* ── theme ── */
+:root {
+  --bg:        #0d1117;
+  --surface:   #161b22;
+  --surface2:  #1c2333;
+  --border:    #2d3a50;
+  --text:      #e6edf3;
+  --text-dim:  #8b949e;
+  --accent:    #f0883e;
+  --accent2:   #58a6ff;
+  --green:     #3fb950;
+  --red:       #f85149;
+  --yellow:    #d29922;
+  --purple:    #bc8cff;
+  --cyan:      #39d2c0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+/* ── layout ── */
+.page-wrap {
+  display: flex;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+/* ── toc sidebar ── */
+.toc {
+  width: 260px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 32px 16px 32px 0;
+  border-right: 1px solid var(--border);
+}
+
+.toc h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-dim);
+  margin-bottom: 20px;
+  padding-left: 12px;
+}
+
+.toc a {
+  display: block;
+  padding: 5px 12px;
+  font-size: 13px;
+  color: var(--text-dim);
+  text-decoration: none;
+  border-radius: 4px;
+  margin-bottom: 2px;
+  transition: color .15s, background .15s;
+}
+.toc a:hover { color: var(--accent); background: var(--surface); }
+.toc .toc-h2 { font-weight: 600; color: var(--text); margin-top: 8px; }
+.toc .toc-h3 { padding-left: 24px; font-size: 12px; }
+.toc .toc-h4 { padding-left: 36px; font-size: 12px; color: var(--text-dim); }
+
+/* ── main content ── */
+.content {
+  flex: 1;
+  padding: 40px 56px 80px;
+  max-width: 900px;
+}
+
+.content h1 {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.content .subtitle {
+  color: var(--text-dim);
+  font-size: 15px;
+  margin-bottom: 40px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--border);
+}
+
+.content h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent2);
+  margin-top: 56px;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.content h3 {
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--green);
+  margin-top: 36px;
+  margin-bottom: 12px;
+}
+
+.content h4 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--yellow);
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+
+.content p {
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+
+.content strong {
+  color: var(--accent);
+}
+
+.content ul, .content ol {
+  margin-bottom: 16px;
+  padding-left: 24px;
+}
+
+.content li {
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+.content img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 28px auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  border: 1px solid var(--border);
+}
+
+.content blockquote {
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+  padding: 16px 24px;
+  margin: 20px 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 14px;
+}
+
+.content blockquote p { margin-bottom: 4px; }
+
+.content .note {
+  background: var(--surface2);
+  border-left: 4px solid var(--yellow);
+  padding: 16px 24px;
+  margin: 20px 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 14px;
+}
+
+.content .info {
+  background: var(--surface2);
+  border-left: 4px solid var(--accent2);
+  padding: 16px 24px;
+  margin: 20px 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 14px;
+}
+
+.content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.content th, .content td {
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  text-align: left;
+}
+
+.content th {
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.content tr:nth-child(even) { background: var(--surface); }
+
+.content pre {
+  background: #010409;
+  color: #c9d1d9;
+  padding: 18px 22px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 20px 0;
+  border: 1px solid var(--border);
+  font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+}
+
+.content code {
+  font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+  font-size: .9em;
+}
+
+.content .card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.content .card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  transition: border-color .2s, transform .2s;
+}
+
+.content .card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.content .card h4 {
+  color: var(--accent);
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.content .card p {
+  font-size: 13px;
+  margin-bottom: 0;
+  color: var(--text-dim);
+}
+
+/* ── back to top ── */
+.back-top {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 10px 24px;
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 13px;
+  transition: background .2s;
+  cursor: pointer;
+}
+.back-top:hover { background: var(--surface2); }
+
+/* ── responsive ── */
+@media (max-width: 860px) {
+  .toc { display: none; }
+  .content { padding: 24px 20px 60px; }
+}
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+<!-- ─── TOC ─── -->
+<nav class="toc">
+  <h2>Contents</h2>
+  <a href="#intro" class="toc-h2">Introduction</a>
+  <a href="#types" class="toc-h2">Types of ML</a>
+  <a href="#pipeline" class="toc-h2">ML Pipeline</a>
+  <a href="#preprocessing" class="toc-h3">Data Preprocessing</a>
+  <a href="#eda" class="toc-h3">Exploratory Data Analysis</a>
+  <a href="#eval" class="toc-h3">Model Evaluation</a>
+  <a href="#confusion-matrix" class="toc-h4">Confusion Matrix</a>
+  <a href="#supervised" class="toc-h2">Supervised Learning</a>
+  <a href="#linear-reg" class="toc-h3">Linear Regression</a>
+  <a href="#logistic-reg" class="toc-h3">Logistic Regression</a>
+  <a href="#decision-tree" class="toc-h3">Decision Trees</a>
+  <a href="#svm" class="toc-h3">SVM</a>
+  <a href="#knn" class="toc-h3">K-Nearest Neighbors</a>
+  <a href="#naive-bayes" class="toc-h3">Naive Bayes</a>
+  <a href="#random-forest" class="toc-h3">Random Forest</a>
+  <a href="#ensemble" class="toc-h3">Ensemble Learning</a>
+  <a href="#unsupervised" class="toc-h2">Unsupervised Learning</a>
+  <a href="#clustering" class="toc-h3">Clustering</a>
+  <a href="#association" class="toc-h3">Association Rules</a>
+  <a href="#dim-reduction" class="toc-h3">Dimensionality Reduction</a>
+  <a href="#reinforcement" class="toc-h2">Reinforcement Learning</a>
+  <a href="#semi-supervised" class="toc-h2">Semi-Supervised Learning</a>
+  <a href="#forecasting" class="toc-h2">Forecasting Models</a>
+  <a href="#deployment" class="toc-h2">Deployment</a>
+</nav>
+
+<!-- ─── CONTENT ─── -->
+<main class="content">
+
+<h1>Machine Learning<br>Complete Learning Guide</h1>
+<p class="subtitle">A comprehensive walk-through of concepts, algorithms, and workflows — from data preprocessing to model deployment.</p>
+
+<!-- ──────── INTRODUCTION ──────── -->
+<section id="intro">
+<h2>Introduction to Machine Learning</h2>
+<p>Machine learning is a branch of <strong>Artificial Intelligence</strong> that focuses on developing models and algorithms that let computers learn from data without being explicitly programmed for every task. In simple words, ML teaches systems to think and understand like humans by learning from the data.</p>
+</section>
+
+<!-- ──────── TYPES ──────── -->
+<section id="types">
+<h2>Types of Machine Learning</h2>
+<p>Machine Learning is mainly divided into three core types:</p>
+<ul>
+  <li><strong>Supervised Learning:</strong> Trains models on labeled data to predict or classify new, unseen data.</li>
+  <li><strong>Unsupervised Learning:</strong> Finds patterns or groups in unlabeled data, like clustering or dimensionality reduction.</li>
+  <li><strong>Reinforcement Learning:</strong> Learns through trial and error to maximize rewards, ideal for decision-making tasks.</li>
+</ul>
+
+<div class="note"><strong>Note:</strong> The following are not part of the original three core types, but have become increasingly important:
+<ul style="margin-top:8px">
+  <li><strong>Self-Supervised Learning:</strong> Generates its own labels from the data without any manual labeling.</li>
+  <li><strong>Semi-Supervised Learning:</strong> Combines a small amount of labeled data with a large amount of unlabeled data.</li>
+</ul>
+</div>
+</section>
+
+<!-- ──────── ML PIPELINE ──────── -->
+<section id="pipeline">
+<h2>Module 1: Machine Learning Pipeline</h2>
+<p>This section covers preprocessing, exploratory data analysis, and model evaluation to prepare data, uncover insights, and build reliable models.</p>
+
+<h3 id="preprocessing">1. Data Preprocessing</h3>
+<p><strong>Data Cleaning</strong> handles missing values, removes duplicates, and corrects inconsistencies. Missing values can be handled by removing rows/columns or imputing with mean/median/mode.</p>
+<p><strong>Feature Scaling</strong> standardises the range of independent variables. Common methods:</p>
+<ul>
+  <li><strong>Standardization (Z-score):</strong> (x - &mu;) / &sigma; &mdash; centres data around zero with unit variance.</li>
+  <li><strong>Normalization (Min-Max):</strong> (x - min) / (max - min) &mdash; scales to [0, 1].</li>
+</ul>
+<p><strong>Feature Extraction</strong> creates new features from existing ones. <strong>Feature Engineering</strong> transforms raw data into inputs suitable for modelling. <strong>Feature Selection</strong> picks the most relevant features to reduce overfitting and improve performance.</p>
+<p>The typical <strong>ML workflow</strong> follows: data collection &rarr; cleaning &rarr; preprocessing &rarr; splitting &rarr; training &rarr; evaluation &rarr; deployment.</p>
+
+<h3 id="eda">2. Exploratory Data Analysis (EDA)</h3>
+<p>EDA is the process of analysing datasets to summarise their main characteristics, often using visual methods.</p>
+<ul>
+  <li>Univariate analysis: histograms, box plots, distribution curves.</li>
+  <li>Bivariate analysis: scatter plots, correlation matrices, pair plots.</li>
+  <li>Detecting outliers, skewed distributions, and missing-value patterns.</li>
+  <li><strong>Time-series visualisation:</strong> line plots with trend/seasonality decomposition.</li>
+</ul>
+
+<h3 id="eval">3. Model Evaluation</h3>
+<p><strong>Regularization</strong> adds a penalty to the loss function to prevent overfitting (L1 / Lasso, L2 / Ridge).</p>
+<h3 id="confusion-matrix">Confusion Matrix</h3>
+<p>A confusion matrix is a table used to measure how well a classification model performs. It compares the model's predictions against actual results and breaks them into four categories:</p>
+
+<img src="https://media.geeksforgeeks.org/wp-content/uploads/20250530174111874391/predicted_condition_2_.webp" alt="Confusion Matrix">
+
+<ul>
+  <li><strong>True Positive (TP):</strong> Model correctly predicted a positive outcome &mdash; actual was positive.</li>
+  <li><strong>True Negative (TN):</strong> Model correctly predicted a negative outcome &mdash; actual was negative.</li>
+  <li><strong>False Positive (FP):</strong> Model incorrectly predicted positive while actual was negative (Type I error).</li>
+  <li><strong>False Negative (FN):</strong> Model incorrectly predicted negative while actual was positive (Type II error).</li>
+</ul>
+
+<h4>Metrics Derived from the Confusion Matrix</h4>
+
+<table>
+  <tr><th>Metric</th><th>Formula</th><th>What It Measures</th></tr>
+  <tr><td>Accuracy</td><td>(TP + TN) / (TP + TN + FP + FN)</td><td>Overall correctness of the model</td></tr>
+  <tr><td>Precision</td><td>TP / (TP + FP)</td><td>Quality of positive predictions &mdash; how many predicted positives are actually correct</td></tr>
+  <tr><td>Recall (Sensitivity)</td><td>TP / (TP + FN)</td><td>Completeness &mdash; how many actual positives were correctly identified</td></tr>
+  <tr><td>F1-Score</td><td>2 &times; (P &times; R) / (P + R)</td><td>Harmonic mean of precision and recall &mdash; balances both</td></tr>
+  <tr><td>Specificity</td><td>TN / (TN + FP)</td><td>Ability to correctly identify negative instances</td></tr>
+  <tr><td>Type I Error Rate</td><td>FP / (FP + TN)</td><td>Rate of false positives (false alarm)</td></tr>
+  <tr><td>Type II Error Rate</td><td>FN / (TP + FN)</td><td>Rate of false negatives (missed detections)</td></tr>
+</table>
+
+<h4>Binary Classification Example: Dog Image Recognition</h4>
+
+<p>Consider a model that predicts whether an image contains a dog. After evaluating 10 images:</p>
+
+<table>
+  <tr><th>Index</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+  <tr><td>Actual</td><td>Dog</td><td>Dog</td><td>Dog</td><td>Not Dog</td><td>Dog</td><td>Not Dog</td><td>Dog</td><td>Dog</td><td>Not Dog</td><td>Not Dog</td></tr>
+  <tr><td>Predicted</td><td>Dog</td><td>Not Dog</td><td>Dog</td><td>Not Dog</td><td>Dog</td><td>Dog</td><td>Dog</td><td>Dog</td><td>Not Dog</td><td>Not Dog</td></tr>
+  <tr><td>Result</td><td>TP</td><td>FN</td><td>TP</td><td>TN</td><td>TP</td><td>FP</td><td>TP</td><td>TP</td><td>TN</td><td>TN</td></tr>
+</table>
+
+<p>From this: TP = 5, TN = 3, FP = 1, FN = 1. Accuracy = (5 + 3) / 10 = 0.8 (80%). Precision = 5 / 6 &asymp; 0.83. Recall = 5 / 6 &asymp; 0.83. F1-Score = 2 &times; (0.83 &times; 0.83) / (0.83 + 0.83) &asymp; 0.83.</p>
+
+<h4>Multi-Class Confusion Matrix</h4>
+<p>For problems with more than two classes, the confusion matrix expands to an N &times; N grid where rows represent actual classes and columns represent predicted classes. Each diagonal cell shows correct predictions; off-diagonal cells show misclassifications. Metrics like precision and recall are computed per class using a one-vs-rest approach.</p>
+
+<p><strong>Regularization</strong> adds a penalty to the loss function to prevent overfitting (L1 / Lasso, L2 / Ridge).</p>
+<p><strong>AUC-ROC Curve:</strong> plots True Positive Rate against False Positive Rate. A higher AUC indicates better model performance.</p>
+<p><strong>Cross-validation</strong> splits data into k folds, training on k&minus;1 and validating on the remaining fold, repeating k times. <strong>Hyperparameter tuning</strong> searches for optimal parameters via grid search or random search.</p>
+</section>
+
+<!-- ──────── SUPERVISED LEARNING ──────── -->
+<section id="supervised">
+<h2>Module 2: Supervised Learning</h2>
+<p>Supervised learning is a type of machine learning where a model learns from labelled data &mdash; each input has a correct output. The model compares its predictions with actual results and improves over time to increase accuracy.</p>
+
+<img src="https://media.geeksforgeeks.org/wp-content/uploads/20241022160725494723/supervised-machine-learning.webp" alt="Supervised Machine Learning">
+
+<p>Key features:</p>
+<ul>
+  <li>Each input has a known output</li>
+  <li>Adjusts itself to reduce prediction errors</li>
+  <li>Makes accurate predictions on new data</li>
+</ul>
+
+<h3>Types of Problems</h3>
+<ul>
+  <li><strong>Classification:</strong> output is a categorical variable (spam vs. non-spam, yes vs. no).</li>
+  <li><strong>Regression:</strong> output is a continuous variable (house prices, stock prices).</li>
+</ul>
+
+<img src="https://media.geeksforgeeks.org/wp-content/uploads/20250902175259468148/difff.webp" alt="Classification vs Regression">
+
+<h3>How Supervised Learning Works</h3>
+<ol>
+  <li><strong>Collect labelled data</strong> &mdash; each input has a known correct output.</li>
+  <li><strong>Split the dataset</strong> &mdash; typically 80% training, 20% testing.</li>
+  <li><strong>Train the model</strong> &mdash; feed training data to a supervised algorithm which learns patterns mapping inputs to outputs.</li>
+  <li><strong>Validate and test</strong> &mdash; evaluate on unseen testing data using accuracy or error metrics.</li>
+  <li><strong>Deploy and predict</strong> &mdash; use the trained model on new, unseen data.</li>
+</ol>
+
+<div class="card-grid">
+  <div class="card">
+    <h4>Linear Regression</h4>
+    <p>Predicts continuous values (price, temperature). Simple and widely used.</p>
+  </div>
+  <div class="card">
+    <h4>Logistic Regression</h4>
+    <p>Binary classification algorithm predicting yes/no outcomes.</p>
+  </div>
+  <div class="card">
+    <h4>Decision Trees</h4>
+    <p>Tree-like structure where each node represents a decision, each leaf an outcome.</p>
+  </div>
+  <div class="card">
+    <h4>Random Forest</h4>
+    <p>Combines multiple decision trees for better accuracy and stability.</p>
+  </div>
+  <div class="card">
+    <h4>SVM</h4>
+    <p>Separates classes using a hyperplane; works well in high-dimensional spaces.</p>
+  </div>
+  <div class="card">
+    <h4>K-Nearest Neighbors</h4>
+    <p>Predicts based on the closest data points; depends on k and distance measure.</p>
+  </div>
+  <div class="card">
+    <h4>Naive Bayes</h4>
+    <p>Probability-based classifier assuming feature independence.</p>
+  </div>
+  <div class="card">
+    <h4>Gradient Boosting</h4>
+    <p>Sequential ensemble correcting errors of previous models.</p>
+  </div>
+</div>
+
+<h3 id="linear-reg">Linear Regression</h3>
+<p>This is one of the simplest ways to predict numbers using a straight line. It finds the relationship between input variables and a continuous target by fitting a line <em>y = mx + c</em> that minimises the sum of squared errors.</p>
+<p><strong>Gradient Descent</strong> iteratively adjusts the model's weights by moving in the direction of the steepest decrease in the cost function. <strong>Multiple Linear Regression</strong> extends this to multiple input features.</p>
+<p><strong>Example &mdash; House Price Prediction:</strong> Given a dataset of houses with their sizes (sq ft) and sale prices, a linear regression model learns the line <em>Price = 150 &times; Size + 20,000</em>. For a new 2000 sq ft house, it predicts 150 &times; 2000 + 20,000 = $320,000. With multiple features (bedrooms, location, age), it extends to <em>Price = w<sub>1</sub>x<sub>1</sub> + w<sub>2</sub>x<sub>2</sub> + ... + b</em>.</p>
+
+<h3 id="logistic-reg">Logistic Regression</h3>
+<p>Used when the output is a "yes or no" type answer. It predicts the probability that a given instance belongs to a particular category using the sigmoid function: <em>p = 1 / (1 + e<sup>&minus;z</sup>)</em>. The <strong>cost function</strong> uses log-loss (binary cross-entropy) rather than squared error.</p>
+<p><strong>Example &mdash; Spam Email Detection:</strong> A logistic regression model takes email features like word frequencies ("free", "win", "urgent") and the sender's reputation score. It outputs a probability between 0 and 1. If P(spam) &gt; 0.5, the email is flagged as spam. For instance, an email containing "free" 5 times and "win" 3 times with an unknown sender yields P(spam) = 0.92 &rarr; classified as spam.</p>
+
+<h3 id="decision-tree">Decision Trees</h3>
+<p>A model that makes decisions by asking a series of simple questions, like a flowchart. Nodes represent feature tests, branches represent outcomes, and leaves hold the final prediction. Variants include <strong>ID3, C4.5, CART</strong>. Pruning prevents overfitting.</p>
+<p><strong>Example &mdash; Loan Approval:</strong> A bank uses a decision tree to approve loans. The root node asks "Annual income &gt; $50,000?" If yes, it moves to "Credit score &gt; 700?" If yes, approve. If no, "Debt-to-income ratio &lt; 40%?" This creates an interpretable rule set: a person earning $60,000 with a 720 credit score is approved in 3 decision steps.</p>
+
+<h3 id="svm">Support Vector Machines (SVM)</h3>
+<p>SVM draws the best line (hyperplane) to separate different categories of data. It maximises the margin between classes and uses <strong>support vectors</strong> (the closest points to the boundary) to define the separator. The <strong>kernel trick</strong> (RBF, polynomial) handles non-linear boundaries by projecting data into higher dimensions.</p>
+<p><strong>Example &mdash; Handwritten Digit Recognition:</strong> SVM distinguishes handwritten digits 4 and 9. Each image is a 28&times;28 grid (784 pixel values). SVM finds the optimal hyperplane separating the two classes in this 784-dimensional space. With an RBF kernel, it handles curved boundaries &mdash; correctly classifying a slanted "4" that a line couldn't separate from a closed-loop "9".</p>
+
+<h3 id="knn">K-Nearest Neighbors (k-NN)</h3>
+<p>This model looks at the <em>k</em> closest data points to make predictions. It stores all training data and classifies new points by majority vote of its neighbours. The choice of <em>k</em> and the distance metric (Euclidean, Manhattan) significantly affect results. <strong>Decision boundaries</strong> are shaped by the local density of training points.</p>
+<p><strong>Example &mdash; Movie Recommendation:</strong> A streaming platform recommends movies based on user similarity. For a new user who watched Inception (rating 5) and Interstellar (rating 5), k-NN (k=3) finds three most similar users by Euclidean distance on genre-rating vectors. Those three users also liked "The Matrix" &mdash; it gets recommended. If k=5 includes less similar users, the prediction dilutes.</p>
+
+<h3 id="naive-bayes">Naive Bayes</h3>
+<p>A quick probabilistic classifier based on Bayes' Theorem, assuming features are independent. Variants:</p>
+<ul>
+  <li><strong>Gaussian Naive Bayes:</strong> for continuous data following a normal distribution.</li>
+  <li><strong>Multinomial Naive Bayes:</strong> for discrete counts (e.g., word frequencies).</li>
+  <li><strong>Bernoulli Naive Bayes:</strong> for binary/boolean features.</li>
+  <li><strong>Complement Naive Bayes:</strong> suited for imbalanced datasets.</li>
+</ul>
+<p><strong>Example &mdash; Sentiment Analysis:</strong> Classifying product reviews as positive or negative. The model learns word probabilities: P("awesome" | positive) = 0.05, P("terrible" | negative) = 0.04. For a review "awesome product, highly recommend", it computes P(positive | words) &prop; P(positive) &times; P("awesome"|positive) &times; P("product"|positive) &times; ... &rarr; 0.87 (positive). Despite assuming words are independent (which they aren't), it works well in practice.</p>
+
+<h3 id="random-forest">Random Forest (Bagging Algorithm)</h3>
+<p>A powerful ensemble that builds many decision trees on bootstrapped samples and averages their predictions. This reduces overfitting and improves accuracy. <strong>Hyperparameter tuning</strong> involves adjusting the number of trees, max depth, and minimum samples per leaf.</p>
+<p><strong>Example &mdash; Customer Churn Prediction:</strong> A telecom company wants to predict which customers will cancel their subscriptions. The dataset includes 20 features: monthly charge, contract type, tenure, support calls, etc. Random Forest builds 500 decision trees, each trained on a random subset of data and features. New customer: monthly charge $80, month-to-month contract, 2 support calls last month. 430 of 500 trees vote "will churn" &rarr; prediction = churn with 86% confidence.</p>
+
+<h3 id="ensemble">Ensemble Learning</h3>
+<p>Ensemble learning combines multiple simple models to create a stronger, smarter model. The two main types:</p>
+<ul>
+  <li><strong>Bagging (Bootstrap Aggregating):</strong> trains models independently in parallel on random subsets, then averages (e.g., Random Forest).</li>
+  <li><strong>Boosting:</strong> builds models sequentially, each correcting the errors of the previous one (e.g., AdaBoost, Gradient Boosting, XGBoost).</li>
+</ul>
+<p><strong>Example &mdash; Kaggle House Price Competition:</strong> Winning solutions often blend 5&ndash;10 models: Gradient Boosting captures non-linear interactions, Ridge Regression handles linear trends, Neural Nets find complex patterns. The ensemble averages their predictions, reducing individual model errors by 15&ndash;25%. A single XGBoost model scores RMSE = 0.12; the blended ensemble scores RMSE = 0.09.</p>
+
+<h3>Real-World Examples</h3>
+<ul>
+  <li><strong>Fraud Detection in Banking:</strong> Labeled transaction data identifies fraudulent activity.</li>
+  <li><strong>Parkinson Disease Prediction:</strong> Medical data analysis to predict disease presence.</li>
+  <li><strong>Customer Churn Prediction:</strong> Historical data predicts whether a customer will leave.</li>
+  <li><strong>Cancer Cell Classification:</strong> Identifies malignant vs. benign cells.</li>
+  <li><strong>Stock Price Prediction:</strong> Past data used to forecast trends.</li>
+</ul>
+
+<h3>Advantages</h3>
+<ul>
+  <li>Easy to understand and implement with labelled data.</li>
+  <li>Provides high accuracy when sufficient labelled data is available.</li>
+  <li>Works for both classification and regression.</li>
+  <li>Generalises well to unseen data with proper training.</li>
+</ul>
+
+<h3>Disadvantages</h3>
+<ul>
+  <li>Requires large amounts of labelled data, which is expensive to prepare.</li>
+  <li>Can be biased if training data is unbalanced.</li>
+  <li>May overfit, especially with small datasets.</li>
+  <li>Performance drops when applied to data very different from the training distribution.</li>
+</ul>
+</section>
+
+<!-- ──────── UNSUPERVISED LEARNING ──────── -->
+<section id="unsupervised">
+<h2>Module 3: Unsupervised Learning</h2>
+<p>Unsupervised Learning is a type of machine learning where the model works without labelled data. It learns patterns on its own by grouping similar data points or finding hidden structures without any human intervention.</p>
+
+<img src="https://media.geeksforgeeks.org/wp-content/uploads/20251210102132756957/unsupervised_learning.webp" alt="Unsupervised Learning">
+
+<p>The image shows a set of animals (elephants, camels, cows) representing raw data. The algorithm groups them based on inherent patterns without predefined labels.</p>
+
+<h3>How Unsupervised Learning Works</h3>
+<ol>
+  <li><strong>Collect unlabeled data</strong> &mdash; a dataset without predefined labels.</li>
+  <li><strong>Select an algorithm</strong> &mdash; K-Means, Apriori, PCA, etc.</li>
+  <li><strong>Train on raw data</strong> &mdash; the algorithm looks for similarities and hidden structures.</li>
+  <li><strong>Group or transform</strong> &mdash; data is organised into clusters, rules, or lower dimensions.</li>
+  <li><strong>Interpret results</strong> &mdash; analyse discovered groups for insights or downstream tasks.</li>
+</ol>
+
+<h3 id="clustering">1. Clustering Algorithms</h3>
+<p>Clustering groups unlabeled data into clusters based on similarity.</p>
+
+<div class="card-grid">
+  <div class="card">
+    <h4>K-Means Clustering</h4>
+    <p>Partitions data into K clusters by minimising within-cluster variance. Sensitive to initial centroids.</p>
+    <p><strong>Example &mdash; Customer Segmentation:</strong> An e-commerce site segments 10,000 customers into 4 groups (K=4) based on annual spending and purchase frequency. K-Means converges to: Cluster 0 &mdash; high spenders who buy weekly (20%), Cluster 1 &mdash; bargain hunters who buy only during sales (35%), Cluster 2 &mdash; one-time big spenders (15%), Cluster 3 &mdash; inactive users (30%). The marketing team tailors campaigns for each segment.</p>
+  </div>
+  <div class="card">
+    <h4>Elbow Method</h4>
+    <p>Helps choose the optimal K by plotting inertia against K and finding the "elbow".</p>
+  </div>
+  <div class="card">
+    <h4>K-Means++</h4>
+    <p>Improved initialisation that spreads centroids to converge faster and better.</p>
+  </div>
+  <div class="card">
+    <h4>Hierarchical Clustering</h4>
+    <p>Builds a tree (dendrogram) by merging or splitting clusters step-by-step.</p>
+    <p><strong>Example &mdash; Gene Expression Analysis:</strong> Biologists cluster 5000 genes by expression levels across cancer samples. Hierarchical clustering produces a dendrogram showing which genes behave similarly. Cutting the tree at a height of 0.3 yields 12 functional gene groups; at 0.5 it merges to 5 broader pathways. This reveals that genes TP53 and BRCA1 are in the same functional cluster.</p>
+  </div>
+  <div class="card">
+    <h4>DBSCAN</h4>
+    <p>Density-based clustering that finds arbitrarily shaped clusters and identifies noise points.</p>
+    <p><strong>Example &mdash; Geographic Earthquake Analysis:</strong> Seismologists cluster earthquake epicentres. DBSCAN (&epsilon;=0.5&deg;, minPts=10) finds dense tectonic-plate-boundary clusters while marking isolated events as noise. Unlike K-Means, it detects the ring-shaped Pacific Ring of Fire as one cluster and labels scattered mid-plate quakes as outliers &mdash; critical for identifying unusual seismic activity.</p>
+  </div>
+  <div class="card">
+    <h4>Gaussian Mixture Models</h4>
+    <p>Probabilistic model assuming data is generated from a mixture of Gaussian distributions.</p>
+  </div>
+  <div class="card">
+    <h4>Mean-Shift</h4>
+    <p>Mode-seeking algorithm that shifts points toward the highest density region.</p>
+  </div>
+  <div class="card">
+    <h4>Spectral Clustering</h4>
+    <p>Uses eigenvectors of a similarity matrix to perform dimensionality reduction before clustering.</p>
+  </div>
+</div>
+
+<h3 id="association">2. Association Rule Learning</h3>
+<p>A rule-based technique to discover interesting relationships between variables in large datasets. It identifies "if-then" patterns showing how the presence of some items implies the presence of others.</p>
+<ul>
+  <li><strong>Apriori Algorithm:</strong> Finds frequent itemsets by exploring combinations step-by-step using the downward-closure property.</li>
+  <li><strong>FP-Growth:</strong> An efficient alternative that builds a compact FP-tree to mine frequent patterns without candidate generation.</li>
+  <li><strong>Eclat:</strong> Uses depth-first search and set intersections to find frequent itemsets quickly.</li>
+</ul>
+<p><strong>Example &mdash; Market Basket Analysis:</strong> A supermarket analyses 100,000 transactions. Apriori (min_support=0.01, min_confidence=0.5) discovers: {diapers} &rarr; {baby wipes} (support=3%, confidence=85%, lift=4.2) and {bread, butter} &rarr; {milk} (support=5%, confidence=70%). The store uses this to place baby wipes next to diapers and bundle bread+butter+milk at a discount.</p>
+
+<h3 id="dim-reduction">3. Dimensionality Reduction</h3>
+<p>Decreases the number of features while retaining as much original information as possible. Helps simplify data, improve model speed, and reduce overfitting.</p>
+<ul>
+  <li><strong>PCA (Principal Component Analysis):</strong> Transforms data into uncorrelated principal components ordered by variance explained.</li>
+  <li><strong>t-SNE:</strong> Non-linear technique for visualising high-dimensional data in 2D/3D while preserving local structure.</li>
+  <li><strong>NMF (Non-negative Matrix Factorization):</strong> Decomposes data into non-negative parts for interpretable representations.</li>
+  <li><strong>ICA (Independent Component Analysis):</strong> Separates a multivariate signal into additive independent components.</li>
+  <li><strong>Isomap:</strong> Preserves global geodesic distances along a manifold.</li>
+  <li><strong>LLE (Locally Linear Embedding):</strong> Preserves relationships between nearby points.</li>
+</ul>
+<p><strong>Example &mdash; MNIST Digit Visualization:</strong> Each handwritten digit image has 784 pixels (28&times;28). PCA reduces this to 2 principal components for 2D plotting. PC1 captures overall stroke thickness and position (35% variance); PC2 captures slant and loop shape (20% variance). Digits 0 and 1 form distinct clusters; 4 and 9 overlap slightly. Without PCA, visualising 784-dimensional data is impossible.</p>
+
+<h3>Applications</h3>
+<ul>
+  <li><strong>Customer Segmentation:</strong> Grouping customers by purchasing behaviour for targeted marketing.</li>
+  <li><strong>Anomaly Detection:</strong> Identifying unusual patterns in fraud detection and cybersecurity.</li>
+  <li><strong>Recommendation Systems:</strong> Suggesting products by analysing user behaviour patterns.</li>
+  <li><strong>Image and Text Clustering:</strong> Organising documents or images into thematic groups.</li>
+  <li><strong>Social Network Analysis:</strong> Detecting communities and trends in user interactions.</li>
+</ul>
+
+<h3>Advantages</h3>
+<ul>
+  <li>Works with raw, unlabeled data, saving annotation effort.</li>
+  <li>Finds hidden patterns not easily identified by humans.</li>
+  <li>Handles large, complex, high-dimensional datasets.</li>
+  <li>Useful for anomaly detection without prior examples.</li>
+</ul>
+
+<h3>Challenges</h3>
+<ul>
+  <li>Noisy data and outliers can distort patterns.</li>
+  <li>Models may capture noise instead of meaningful structure (overfitting).</li>
+  <li>Results (e.g., clusters) can be difficult to interpret.</li>
+  <li>No ground-truth labels to guide or validate the algorithm.</li>
+</ul>
+</section>
+
+<!-- ──────── REINFORCEMENT LEARNING ──────── -->
+<section id="reinforcement">
+<h2>Module 4: Reinforcement Learning</h2>
+<p>Reinforcement Learning (RL) is a branch of machine learning where an agent learns to make decisions through trial and error to maximise cumulative rewards. The agent interacts with an environment and receives feedback (rewards or penalties) based on its actions.</p>
+
+<img src="https://media.geeksforgeeks.org/wp-content/uploads/20260422121118072518/reinforecement_learning_in_ml.webp" alt="Reinforcement Learning">
+
+<h3>Core Components</h3>
+<ul>
+  <li><strong>Agent:</strong> The decision-maker that performs actions.</li>
+  <li><strong>Environment:</strong> The system in which the agent operates.</li>
+  <li><strong>State:</strong> The current situation of the agent.</li>
+  <li><strong>Action:</strong> Possible moves the agent can make.</li>
+  <li><strong>Reward:</strong> Feedback from the environment based on the agent's action.</li>
+</ul>
+
+<h3>Key Elements</h3>
+<ul>
+  <li><strong>Policy (&pi;):</strong> Maps states to actions &mdash; defines the agent's behaviour.</li>
+  <li><strong>Reward Signal:</strong> The immediate feedback guiding the agent toward the goal.</li>
+  <li><strong>Value Function V(s):</strong> Estimates the long-term desirability of a state.</li>
+  <li><strong>Model:</strong> Simulates the environment to enable planning and foresight.</li>
+</ul>
+
+<h3>How RL Works</h3>
+<ol>
+  <li>The agent observes the current state of the environment.</li>
+  <li>It chooses an action based on its policy.</li>
+  <li>The environment transitions to a new state and returns a reward.</li>
+  <li>The agent updates its policy and value function based on the feedback.</li>
+  <li>This cycle repeats, balancing <strong>exploration</strong> (trying new actions) and <strong>exploitation</strong> (using known good actions).</li>
+</ol>
+
+<p>This is mathematically framed as a <strong>Markov Decision Process (MDP)</strong>, where future states depend only on the current state and action.</p>
+
+<h3>Model-Based Methods</h3>
+<p>Use a model of the environment to predict outcomes and plan actions.</p>
+<ul>
+  <li><strong>Markov Decision Processes (MDPs)</strong> &mdash; the formal framework for RL.</li>
+  <li><strong>Bellman Equation</strong> &mdash; decomposes value functions into immediate reward plus discounted future value.</li>
+  <li><strong>Value Iteration</strong> &mdash; iteratively updates state values until convergence.</li>
+  <li><strong>Monte Carlo Tree Search (MCTS)</strong> &mdash; simulates future moves to guide decisions.</li>
+</ul>
+<p><strong>Example &mdash; AlphaGo:</strong> DeepMind's AlphaGo uses MCTS combined with neural networks to play Go. From a given board state, MCTS simulates thousands of possible move sequences, exploring promising branches more deeply. It evaluates each simulated game outcome to select the best move. This approach beat the world champion Lee Sedol, discovering novel strategies humans had never considered.</p>
+
+<h3>Model-Free Methods</h3>
+<p>The agent learns directly from experience without a model of the environment.</p>
+<ul>
+  <li><strong>Q-Learning:</strong> Learns an optimal action-value function Q(s,a) off-policy using the Bellman update.</li>
+  <li><strong>SARSA:</strong> On-policy algorithm that updates Q-values based on the actual action taken.</li>
+  <li><strong>REINFORCE:</strong> A policy-gradient method that adjusts policy parameters based on cumulative rewards.</li>
+  <li><strong>Actor-Critic:</strong> Combines policy-based (actor) and value-based (critic) learning.</li>
+  <li><strong>A3C:</strong> Asynchronous Advantage Actor-Critic &mdash; parallel training for stability and speed.</li>
+</ul>
+<p><strong>Example &mdash; Robot Maze Navigation:</strong> A robot in a 10&times;10 grid world starts at (0,0) and must reach (9,9) while avoiding obstacles. Using Q-Learning with &alpha;=0.1, &gamma;=0.9, &epsilon;=0.3, it explores randomly early on, learning that hitting an obstacle gives reward -10 and reaching the goal gives +50. After 2000 episodes, Q-values converge: the optimal path goes right 3, down 2, right 5, down 7 &mdash; found without any prior map.</p>
+
+<h3>Types of Reinforcements</h3>
+<ul>
+  <li><strong>Positive Reinforcement:</strong> Adding a reward to increase the frequency of a behaviour.</li>
+  <li><strong>Negative Reinforcement:</strong> Removing a penalty to strengthen behaviour.</li>
+</ul>
+
+<h3>Online vs. Offline RL</h3>
+
+<img src="https://media.geeksforgeeks.org/wp-content/uploads/20250903150536874632/_reinforcement-learning.webp" alt="Online vs Offline RL">
+
+<table>
+  <tr><th>Aspect</th><th>Online RL</th><th>Offline RL</th></tr>
+  <tr><td>Data Acquisition</td><td>Real-time interaction</td><td>Static, pre-collected dataset</td></tr>
+  <tr><td>Adaptivity</td><td>High, continuously adapts</td><td>Limited, depends on dataset</td></tr>
+  <tr><td>Suitability</td><td>When simulation is feasible</td><td>When interaction is costly or risky</td></tr>
+  <tr><td>Challenges</td><td>Resource-intensive</td><td>Distributional shift</td></tr>
+</table>
+
+<h3>Applications</h3>
+<ul>
+  <li><strong>Robotics:</strong> Automated manufacturing, movement optimisation.</li>
+  <li><strong>Games:</strong> Mastering chess, Go, and video games beyond human-level play.</li>
+  <li><strong>Industrial Control:</strong> Real-time process optimisation.</li>
+  <li><strong>Personalised Training:</strong> Adaptive learning systems.</li>
+</ul>
+
+<h3>Advantages</h3>
+<ul>
+  <li>Solves complex sequential decision problems.</li>
+  <li>Learns from real-time interaction without labelled data.</li>
+  <li>Can discover novel strategies beyond human intuition.</li>
+  <li>Handles uncertainty and stochastic environments well.</li>
+</ul>
+
+<h3>Disadvantages</h3>
+<ul>
+  <li>Computationally expensive.</li>
+  <li>Reward design is critical; poor design leads to unintended behaviour.</li>
+  <li>Not suitable for simple problems with traditional solutions.</li>
+  <li>Difficult to debug, interpret, and explain decisions.</li>
+</ul>
+</section>
+
+<!-- ──────── SEMI-SUPERVISED LEARNING ──────── -->
+<section id="semi-supervised">
+<h2>Module 5: Semi-Supervised Learning</h2>
+<p>Semi-supervised learning uses a small amount of labelled data along with a large amount of unlabelled data to improve model performance. It is particularly valuable when acquiring labelled data is expensive but unlabelled data is plentiful.</p>
+
+<img src="https://media.geeksforgeeks.org/wp-content/uploads/20250903121305029846/Semi-supervised-Learning.webp" alt="Semi-Supervised Learning">
+
+<ul>
+  <li><strong>Supervised learning</strong> &mdash; like a teacher instructing a student in class and at home.</li>
+  <li><strong>Unsupervised learning</strong> &mdash; like a student figuring out concepts independently.</li>
+  <li><strong>Semi-supervised learning</strong> &mdash; the teacher covers some concepts in class, and the student practices on homework using those concepts.</li>
+</ul>
+
+<h3>Approaches</h3>
+<ul>
+  <li><strong>Self-Training:</strong> Train on labelled data, predict labels for unlabelled data, add high-confidence predictions to the labelled set, and repeat.</li>
+  <li><strong>Co-Training:</strong> Two models train on different feature subsets and label data for each other.</li>
+  <li><strong>Multi-View Training:</strong> Models train on different representations (e.g., images and text) to predict the same output.</li>
+  <li><strong>Graph-Based Models:</strong> Data points are nodes; labels propagate from labelled to unlabelled nodes along edges weighted by similarity.</li>
+</ul>
+<p><strong>Example &mdash; Web Page Classification:</strong> A search engine wants to classify 10 million web pages into 50 categories. Only 5000 pages are manually labelled. Self-training: train a classifier on the 5000 labelled pages, predict labels on the rest with confidence scores, add the top 10,000 highest-confidence predictions to the training set, retrain. After 5 iterations, 500,000 pages are labelled with 92% accuracy &mdash; near the 95% supervised upper bound, but with 200&times; less labelling effort.</p>
+
+<h3>When to Use</h3>
+<ul>
+  <li>Labelled data is scarce or costly (e.g., medical imaging requiring expert annotation).</li>
+  <li>Large volumes of unlabelled data exist (e.g., social media content).</li>
+  <li>Unstructured data types (text, images, audio) where labelling is difficult.</li>
+  <li>Rare classes with few labelled examples.</li>
+  <li>When purely supervised or purely unsupervised methods are insufficient.</li>
+</ul>
+
+<h3>Applications</h3>
+<ul>
+  <li><strong>Face Recognition:</strong> Learning from limited labelled faces plus many unlabelled images.</li>
+  <li><strong>Handwritten Text Recognition:</strong> Adapting to diverse handwriting styles.</li>
+  <li><strong>Speech Recognition:</strong> Improving transcription with unlabelled speech data.</li>
+  <li><strong>Security:</strong> Anomaly detection in network traffic.</li>
+  <li><strong>Finance:</strong> Fraud detection and creditworthiness assessment.</li>
+</ul>
+
+<h3>Advantages</h3>
+<ul>
+  <li>Better generalisation by using both labelled and unlabelled data.</li>
+  <li>Cost-efficient &mdash; reduces dependency on manual labelling.</li>
+  <li>Handles different data types and distributions.</li>
+  <li>Improves learning for rare or underrepresented classes.</li>
+</ul>
+
+<h3>Limitations</h3>
+<ul>
+  <li>Requires careful architecture and hyperparameter tuning.</li>
+  <li>Unlabelled data may contain noise that degrades performance.</li>
+  <li>Relies on assumptions (data consistency, clusterability) that may not hold.</li>
+  <li>Evaluation is difficult due to limited labelled data.</li>
+</ul>
+</section>
+
+<!-- ──────── FORECASTING ──────── -->
+<section id="forecasting">
+<h2>Module 6: Forecasting Models</h2>
+<p>Forecasting models analyse past data to predict future trends, commonly used for time-series problems like sales, demand, or stock prices.</p>
+
+<ul>
+  <li><strong>ARIMA (Auto-Regressive Integrated Moving Average):</strong> Combines autoregression, differencing, and moving averages. The three parameters (p,d,q) represent the order of each component.</li>
+  <li><strong>SARIMA (Seasonal ARIMA):</strong> Extends ARIMA with seasonal components (P,D,Q,s) to capture repeating patterns.</li>
+  <li><strong>Exponential Smoothing (Holt-Winters):</strong> Weighted averaging where recent observations have exponentially more influence. Includes trend and seasonality components.</li>
+</ul>
+<p><strong>Example &mdash; Monthly Sales Forecasting:</strong> A retailer forecasts 12 months of sales. ARIMA(1,1,1) on 36 months of history: autoregression captures that sales depend on the previous month (lag 1), differencing removes an upward trend, moving average smooths random fluctuations. SARIMA(1,1,1)(1,1,1,12) adds a seasonal component capturing December holiday spikes. Holt-Winters with additive trend and multiplicative seasonality predicts next December's sales = $1.2M &plusmn; $0.15M &mdash; 8% error vs actual.</p>
+</section>
+
+<!-- ──────── DEPLOYMENT ──────── -->
+<section id="deployment">
+<h2>Module 7: Deployment of ML Models</h2>
+<p>A trained ML model must be integrated into an application or service to make its predictions accessible.</p>
+
+<h3>Deployment Approaches</h3>
+<ul>
+  <li><strong>Streamlit:</strong> Quickly turn ML scripts into interactive web apps with minimal code.</li>
+  <li><strong>Gradio:</strong> Create UIs for prototyping ML models, especially for demos and sharing.</li>
+  <li><strong>Flask:</strong> Lightweight Python web framework to serve models as REST APIs.</li>
+  <li><strong>FastAPI:</strong> Modern, high-performance framework for building APIs with automatic documentation.</li>
+</ul>
+
+<h3>MLOps</h3>
+<p>MLOps ensures ML models are deployed, monitored, and maintained efficiently in production. It includes:</p>
+<ul>
+  <li><strong>CI/CD pipelines</strong> for automated testing and deployment.</li>
+  <li><strong>Model versioning</strong> and experiment tracking.</li>
+  <li><strong>Monitoring</strong> for drift, performance degradation, and data quality issues.</li>
+  <li><strong>End-to-end ML pipelines</strong> encompassing data ingestion, training, evaluation, and deployment.</li>
+</ul>
+
+<div class="info"><strong>Next Steps:</strong> After mastering these concepts, explore deep learning (neural networks, CNNs, RNNs, transformers) and build hands-on projects to solidify your understanding.</div>
+</section>
+
+<a href="#" class="back-top">&uarr; Back to top</a>
+
+</main>
+</div>
+
+</body>
+</html>
